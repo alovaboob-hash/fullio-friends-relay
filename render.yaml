@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: fullio-friends-relay
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: FRIEND_A_KEY
+        sync: false
+      - key: FRIEND_B_KEY
+        sync: false
+      - key: TRAFFIC_CAP_BYTES
+        value: "134217728"
